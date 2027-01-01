@@ -51,13 +51,14 @@ Compared with [Bloodborne Path Tracing v1.0.0](https://github.com/BigYig/bloodbo
 
 | Result | Original v1.0.0 | bbstrvk | Difference |
 |---|---|---|---|
-| Average FPS | 24 | 33 (the limit) | **+37%** |
-| Slowest 1% of frames | 2.6 FPS | 30 FPS | **+1,056%** |
-| Freezes over 100 ms | 134 | 0.5 | **-99%** |
-| Longest frame | 1452 ms | 55 ms | **-96%** |
-| Video memory used by the game | 7.1 GiB | 5.2 GiB | **-27%** |
+| Average FPS (higher is better) | 24 | 33 (the limit) | **+37%** |
+| 1% low FPS (higher is better) | 2.6 | 30 | **+1,056%** |
+| Freezes over 100 ms (lower is better) | 134 | 0.5 | **-99%** |
+| Longest freeze (lower is better) | 1452 ms | 55 ms | **-96%** |
+| Video memory used (lower is better) | 7.1 GiB | 5.2 GiB | **-27%** |
 
 **How to read this**
+- **1% low FPS** is the frame rate during the roughest moments. The original dropped to about 3 FPS there, while bbstrvk stayed at 30.
 - These are approximate results from one PC and one demanding area. Other hardware, areas and settings will give other numbers, and the gap should be smaller where the original does not freeze.
 - Without a frame limit, the original runs faster than 33 FPS in light scenes. The gain here is in the heavy moments.
 - The original was built from its public source with one addition, a position readout the test script needs. Its freezes slowed the walk, so its runs ended after 4 and 5 of the route's 11 checkpoints. Ours reached all 11.
@@ -65,7 +66,7 @@ Compared with [Bloodborne Path Tracing v1.0.0](https://github.com/BigYig/bloodbo
 
 At higher resolutions, with the same hardware, limit and effects:
 
-| Screen | Picture made at | Average | Slowest 1% |
+| Screen | Picture made at | Average | 1% low |
 |---|---|---|---|
 | 3440x1440 | 2712x1136 | 33 FPS (the limit) | 29 FPS |
 | 2560x1600 | 2224x1392 | 33 FPS (the limit) | 28 FPS |
