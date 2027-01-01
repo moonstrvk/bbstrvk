@@ -1,59 +1,78 @@
-# Bloodborne Path Tracing for Windows v1.0.0
+# bbstrvk
 
-**Unofficial Windows project based on [Supermedo’s Bloodborne for Windows 1.9.9](https://github.com/Supermedo/bloodborne_pc/releases/tag/windows-v1.9.9)** · [base source](https://github.com/Supermedo/bloodborne_pc/tree/17b8264ff178d46a90024a046293d16e35865fb6)
+**Bloodborne on PC with path tracing, tuned to stay smooth on an 8 GB laptop.**
 
-The renderer adds real-time path tracing with bounced light, dynamic shadows,
-reflections, traced water and volumetric fog. Press **F10** to switch path tracing off and
-return to the game’s original lighting.
+An unofficial, non-commercial fan project. bbstrvk is a fork of [Bloodborne Path Tracing by BigYig](https://github.com/BigYig/bloodborne_path_tracing), which builds on [Supermedo's Bloodborne for Windows](https://github.com/Supermedo/bloodborne_pc). They made path-traced Yharnam possible. This fork is about making it run evenly, fit every screen and feel finished.
 
-The game is not included. You need your own decrypted retail copy of Bloodborne, such as
-CUSA00900, CUSA00207 or CUSA03173, with game update **1.09** for the community frame-rate,
-resolution and effects patches. This project is unaffiliated with Sony Interactive Entertainment
-and FromSoftware.
+![Cathedral Ward with path tracing and fog](docs/images/yharnam.jpg)
 
-## Player guide
+> **Status: in testing.** The changes below run on our test PC but **are not uploaded yet**. The code in this repository is still BigYig's v1.0.0, and there is no bbstrvk download. To play today, use [BigYig's release](https://github.com/BigYig/bloodborne_path_tracing/releases).
 
-Join [BigYig's Discord](https://discord.gg/U3JJJhCj8) for help with path tracing and to report bugs.
+## Why this fork exists
 
-Download `Bloodborne-Path-Tracing-v1.0.0-Windows.zip` from Releases. Back up your saves
-before playing. See `RELEASE_NOTES.md` for preset tips, known issues and reporting instructions.
+Path tracing looks incredible in this game, but on an 8 GB graphics card it kept running out of video memory: freezes of a quarter of a second, uneven frames, and a picture that did not fit the screen. The goal here is simple: **a steady 30 FPS or better with path tracing, reflections and fog on, without making the picture worse to get there.**
 
-Read [the graphics component terms](COMPONENT_TERMS.md) before using the Windows package.
-On first start, the launcher asks you to review the terms for the included graphics files.
-See [third-party software and sources](THIRD_PARTY.md) for the matching source packages,
-their manifests and the licenses for the individual components.
+## What is different
 
-Extract the Windows package to a writable folder kept separate from other port installations.
-Open `Bloodborne.exe`, select the game folder containing `eboot.bin`, choose a PT quality preset
-and upscaler, then press **Play**. Use **Insert** or **L3 + R3** for in-game settings.
-The [Windows guide](packaging/windows/README-Windows.txt) covers controls, saves, DLC and mods.
-See the [input guide](docs/INPUT.md) for keyboard and mouse bindings.
+### Smoother
+- **Even frame times.** Frames are timed to your screen's own refresh rate: 30 FPS at 60 and 120 Hz, 33 at 165 Hz.
+- **Fewer freezes.** In our test walk the worst frame went from 237-292 ms to 41-77 ms once the game stayed inside its video memory.
+- **The game keeps real time** when the frame rate dips, instead of going into slow motion.
 
-PT presets control bounce count, reflections, fog and foliage. **Custom** exposes individual
-settings including PT Water, player and fill lights, exposure and glare. F10 toggles PT at runtime.
-If the RT scene was not enabled at startup, restart after enabling it. Some water types also need
-a restart after PT Water is enabled. The built-in denoiser does not require DLSS. DLSS Ray
-Reconstruction is optional on supported GeForce RTX hardware.
+### Fits your screen
+- Fills **16:10, 16:9, 21:9 and 32:9** screens without stretching, with menus, health bars and the lock-on dot in the right place. 16:10 and 21:9 are tested in the game; the other shapes are still being checked.
+- Picks a picture size that suits your screen and your card's memory by itself.
+- Opens on the monitor you choose.
 
-Use 64-bit Windows 10 (1903+) or Windows 11, a Haswell or Ryzen CPU or newer, and a Vulkan 1.3 GPU
-with hardware ray tracing, ray queries, acceleration structures and ray tracing position fetch.
-Use a current graphics driver. AMD FSR 4 and frame generation may require the x64 Microsoft Visual
-C++ Redistributable.
+### A map
+- Press **M** for a map of the area in the game's own style. It shows only where you have walked, unless you ask for everything.
+- A **PC Map** page in the System menu turns the map, place names, lamp travel and more on or off.
+- The map is drawn on your PC from your own game files.
 
-The PT launcher stores preferences in `%APPDATA%\bbport-pt-launcher\settings.json`.
-Saves and caches default to the installation's `user` folder. PT keeps backups in
-`user\save_backups` by default and a second copy in `%APPDATA%\bbport-pt-launcher\save_backups`.
-It leaves the original launcher's AppData backups in place and does not install upstream updates.
-Keep the four `rt_*.txt` world settings files beside the launcher.
+| System menu | Map |
+|---|---|
+| ![System menu with the PC pages](docs/images/system-menu.jpg) | ![Map of Cathedral Ward](docs/images/map.jpg) |
 
-For black screens, try **Help → Clear the shader cache**. When reporting an issue, include the
-scene, GPU and driver, PT preset, upscaler, and whether it also happens with F10 off.
-Use **Report** beside Play or **Help → Report an earlier session**. Review the ZIP in
-`reports` for personal details before sharing it with this fork’s maintainers.
-**Expert view → Advanced → Diagnostics → Detailed PT diagnostics** adds frame statistics
-and GPU timing for one Play session. Developer builds always print detailed renderer logs.
+### Fixes
+- Water and fog no longer turn deep blue in some areas.
+- Characters no longer stay dark for several seconds after loading.
+- Damage that ticks every frame no longer hits harder at 33 FPS than at 30.
+
+## Measured
+
+A three-minute walk through Cathedral Ward with path tracing at two bounces, reflections, water and fog, using DLSS Ray Reconstruction. Test PC: RTX 4060 Laptop (8 GB), i9-13900HX, 16 GB RAM, fans on Max.
+
+| Screen | Picture made at | Average | Slowest 1% |
+|---|---|---|---|
+| 3440x1440 | 2712x1136 | 33 FPS (the cap) | 29 FPS |
+| 2560x1600 | 2224x1392 | 33 FPS (the cap) | 28 FPS |
+
+These are numbers from one PC and one area. AMD and Intel cards have not been tested with these changes.
+
+## Roadmap
+
+- [x] Steady 33 FPS with Medium effects on an 8 GB laptop
+- [x] 16:10 and 21:9 screens
+- [x] Map and its settings page
+- [ ] Check other screen sizes and smaller cards
+- [ ] Use less video memory, for a sharper picture
+- [ ] High effects at a steady 30 FPS
+- [ ] Upload the source
+- [ ] First Windows download
+
+## What you need
+
+- Your own decrypted retail copy of Bloodborne, with update **1.09**. **No game files are included here, and please do not ask for them.**
+- 64-bit Windows 10 (1903 or later) or Windows 11
+- A Vulkan 1.3 graphics card with hardware ray tracing. Ray Reconstruction needs a GeForce RTX card.
+
+Back up your saves before trying any port.
+
+**Found a bug?** If it happens in BigYig's release, [his Discord](https://discord.gg/U3JJJhCj8) is the place. Please do not report bbstrvk problems there: they are ours to fix.
 
 ## Building from source
+
+This builds the code that is here now, BigYig's v1.0.0.
 
 Install the MSYS2 CLANG64 packages in the [Windows build guide](packaging/windows/README.md).
 The six [pinned dependencies](docs/DEPENDENCIES.md) are included. From the project root, run
@@ -69,6 +88,16 @@ To create a Windows package, follow the packaging prerequisites in the build gui
 `bash packaging/windows/package.sh`.
 
 ## Credits
+
+**bbstrvk would not exist without:**
+
+- **[BigYig](https://github.com/BigYig/bloodborne_path_tracing)**: the path tracing, its lighting, water and fog
+- **[Mohammed Albarghouthi (Supermedo)](https://github.com/Supermedo/bloodborne_pc)**: the Windows port
+- **[deadinside28](https://github.com/deadinside28/bloodborne_pc)**: bbport, and **[shadPS4](https://github.com/shadps4-emu/shadPS4)** underneath it all
+- **[Yharnam Together](https://github.com/Amanises-Yharnam-Together/BBSC-Yharnam-Together)**: the code our map is drawn with
+- **[Lantern Engine by Awaken](https://github.com/Awakenchan/LanternEngine)**: ideas several of our speed changes are adapted from
+
+The rest of this section comes from the original project.
 
 Thank you to FromSoftware and Japan Studio for the original game, and to everyone who
 worked on [the Windows port by Mohammed Albarghouthi (Supermedo)](https://github.com/Supermedo/bloodborne_pc/releases/tag/windows-v1.9.9),
@@ -113,6 +142,8 @@ BB.Chalices.Reborn. The package includes its license in `licenses/LICENSE-BB.Cha
 
 NVIDIA, GeForce RTX and DLSS are trademarks of NVIDIA Corporation. The icon is original
 artwork.
+
+This project is not affiliated with or endorsed by Sony Interactive Entertainment or FromSoftware. Bloodborne and its images belong to their owners.
 
 ## License
 
