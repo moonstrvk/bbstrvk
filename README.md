@@ -16,7 +16,7 @@ Path tracing looks incredible in this game, but it is heavy. When the game ran o
 
 ### Smoother
 - **Even frame times.** Frames are timed to your screen's own refresh rate: 30 FPS at 60 and 120 Hz, 33 at 165 Hz.
-- **Fewer freezes.** In our test walk the worst frame went from 237-292 ms to 41-77 ms once the game stayed inside its video memory.
+- **Fewer freezes.** The big scene rebuilds and memory overflows behind most freezes are gone in our test route. See [Performance](#performance).
 - **The game keeps real time** when the frame rate dips, instead of going into slow motion.
 
 ### Fits your screen
@@ -38,16 +38,37 @@ Path tracing looks incredible in this game, but it is heavy. When the game ran o
 - Characters no longer stay dark for several seconds after loading.
 - Damage that ticks every frame no longer hits harder at 33 FPS than at 30.
 
-## Measured
+## Performance
 
-A three-minute walk through Cathedral Ward with path tracing at two bounces, reflections, water and fog, using DLSS Ray Reconstruction.
+Compared with [Bloodborne Path Tracing v1.0.0](https://github.com/BigYig/bloodborne_path_tracing), at the same picture size, settings and frame limit.
+
+| | |
+|---|---|
+| **Frame limit** | 33 FPS for both versions, on a 165 Hz monitor (165 divides evenly by 33, so every frame stays on screen equally long) |
+| **Hardware** | RTX 4060 Laptop (8 GB), Intel i9-13900HX, 16 GB RAM, Windows 11, fans at maximum |
+| **Settings** | 1920x1080, DLSS Ray Reconstruction at Ultra Performance, path tracing with two bounces, reflections, water and fog |
+| **Test** | The same scripted route through Cathedral Ward, two runs per version, averaged |
+
+| Result | Original v1.0.0 | bbstrvk | Difference |
+|---|---|---|---|
+| Average FPS | 24 | 33 (the limit) | **+37%** |
+| Slowest 1% of frames | 2.6 FPS | 30 FPS | **about 12x higher** |
+| Freezes over 100 ms | 134 | 0 to 1 | **over 99% fewer** |
+| Longest frame | 1452 ms | 55 ms | **-96%** |
+| Video memory used by the game | 7.1 GiB | 5.2 GiB | **-27%** |
+
+**How to read this**
+- These are approximate results from one PC and one demanding area. Other hardware, areas and settings will give other numbers, and the gap should be smaller where the original does not freeze.
+- Without a frame limit, the original runs faster than 33 FPS in light scenes. The gain here is in the heavy moments.
+- The original was built from its public source with one addition, a position readout the test script needs. Its freezes slowed the walk, so its runs ended after 4 and 5 of the route's 11 checkpoints. Ours reached all 11.
+- AMD and Intel graphics cards have not been tested with these changes.
+
+At higher resolutions, with the same hardware, limit and effects:
 
 | Screen | Picture made at | Average | Slowest 1% |
 |---|---|---|---|
-| 3440x1440 | 2712x1136 | 33 FPS (the cap) | 29 FPS |
-| 2560x1600 | 2224x1392 | 33 FPS (the cap) | 28 FPS |
-
-These are numbers from one RTX laptop and one area, so yours will differ. AMD and Intel cards have not been tested with these changes.
+| 3440x1440 | 2712x1136 | 33 FPS (the limit) | 29 FPS |
+| 2560x1600 | 2224x1392 | 33 FPS (the limit) | 28 FPS |
 
 ## Roadmap
 
