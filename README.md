@@ -19,6 +19,10 @@ Path tracing looks incredible in this game, but it is heavy. When the game ran o
 - **Fewer freezes.** The big scene rebuilds and memory overflows behind most freezes are gone in our test route. See [Performance](#performance).
 - **The game keeps real time** when the frame rate dips, instead of going into slow motion.
 
+### Quieter
+- **Quiet mode** (optional, NVIDIA only) runs the graphics card only as fast as your frame limit needs, with the same picture settings. It finds the right speed for your card by itself and slows down further when the card gets hot.
+- Windows asks for permission once, for a small helper that sets the card's speed. The game itself gets no administrator rights.
+
 ### Fits your screen
 - Fills **16:10, 16:9, 21:9 and 32:9** screens without stretching, with menus, health bars and the lock-on dot in the right place. 16:10 and 21:9 are tested in the game; the other shapes are still being checked.
 - Picks a picture size that suits your screen and your card's memory by itself.
@@ -70,11 +74,25 @@ At higher resolutions, with the same hardware, limit and effects:
 | 3440x1440 | 2712x1136 | 33 FPS (the limit) | 29 FPS |
 | 2560x1600 | 2224x1392 | 33 FPS (the limit) | 28 FPS |
 
+### Quiet mode
+
+Same hardware, route and 33 FPS limit, at 3440x1440. The laptop's fans were on automatic.
+
+| Result | Quiet mode off | Quiet mode on |
+|---|---|---|
+| Time until the 85 °C test limit | about 2 minutes | not reached in 9.5 minutes (peak 82 to 84 °C) |
+| Graphics card power | about 70 W | about 56 W |
+| Average FPS | 33 (the limit) | 33 (the limit) |
+
+The cost is a few more slightly late frames: the slowest 1% ran at about 26 FPS, against 27 to 29 FPS at full speed with the fans at maximum. Tested on one laptop so far.
+
 ## Roadmap
 
 - [x] Steady 33 FPS with Medium effects
 - [x] 16:10 and 21:9 screens
 - [x] Map and its settings page
+- [x] Quiet mode for NVIDIA cards
+- [ ] Test quiet mode on more cards
 - [ ] Check other screen sizes and smaller cards
 - [ ] Use less video memory, for a sharper picture
 - [ ] High effects at a steady 30 FPS
