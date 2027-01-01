@@ -1,16 +1,16 @@
 # bbstrvk
 
-**Bloodborne on PC with path tracing, tuned to stay smooth on an 8 GB laptop.**
+**Bloodborne on PC with path tracing, optimized for smoother performance.**
 
 An unofficial, non-commercial fan project. bbstrvk is a fork of [Bloodborne Path Tracing by BigYig](https://github.com/BigYig/bloodborne_path_tracing), which builds on [Supermedo's Bloodborne for Windows](https://github.com/Supermedo/bloodborne_pc). They made path-traced Yharnam possible. This fork is about making it run evenly, fit every screen and feel finished.
 
 ![Cathedral Ward with path tracing and fog](docs/images/yharnam.jpg)
 
-> **Status: in testing.** The changes below run on our test PC but **are not uploaded yet**. The code in this repository is still BigYig's v1.0.0, and there is no bbstrvk download. To play today, use [BigYig's release](https://github.com/BigYig/bloodborne_path_tracing/releases).
+> **Status: in testing.** The changes below work in our test build but **are not uploaded yet**. The code in this repository is still BigYig's v1.0.0, and there is no bbstrvk download. To play today, use [BigYig's release](https://github.com/BigYig/bloodborne_path_tracing/releases).
 
 ## Why this fork exists
 
-Path tracing looks incredible in this game, but on an 8 GB graphics card it kept running out of video memory: freezes of a quarter of a second, uneven frames, and a picture that did not fit the screen. The goal here is simple: **a steady 30 FPS or better with path tracing, reflections and fog on, without making the picture worse to get there.**
+Path tracing looks incredible in this game, but it is heavy. When the game ran out of video memory we got freezes, uneven frames, and on some screens a picture that did not fit. The goal here is simple: **a steady 30 FPS or better with path tracing, reflections and fog on, without making the picture worse to get there.**
 
 ## What is different
 
@@ -40,18 +40,18 @@ Path tracing looks incredible in this game, but on an 8 GB graphics card it kept
 
 ## Measured
 
-A three-minute walk through Cathedral Ward with path tracing at two bounces, reflections, water and fog, using DLSS Ray Reconstruction. Test PC: RTX 4060 Laptop (8 GB), i9-13900HX, 16 GB RAM, fans on Max.
+A three-minute walk through Cathedral Ward with path tracing at two bounces, reflections, water and fog, using DLSS Ray Reconstruction.
 
 | Screen | Picture made at | Average | Slowest 1% |
 |---|---|---|---|
 | 3440x1440 | 2712x1136 | 33 FPS (the cap) | 29 FPS |
 | 2560x1600 | 2224x1392 | 33 FPS (the cap) | 28 FPS |
 
-These are numbers from one PC and one area. AMD and Intel cards have not been tested with these changes.
+These are numbers from one RTX laptop and one area, so yours will differ. AMD and Intel cards have not been tested with these changes.
 
 ## Roadmap
 
-- [x] Steady 33 FPS with Medium effects on an 8 GB laptop
+- [x] Steady 33 FPS with Medium effects
 - [x] 16:10 and 21:9 screens
 - [x] Map and its settings page
 - [ ] Check other screen sizes and smaller cards
@@ -94,8 +94,9 @@ To create a Windows package, follow the packaging prerequisites in the build gui
 - **[BigYig](https://github.com/BigYig/bloodborne_path_tracing)**: the path tracing, its lighting, water and fog
 - **[Mohammed Albarghouthi (Supermedo)](https://github.com/Supermedo/bloodborne_pc)**: the Windows port
 - **[deadinside28](https://github.com/deadinside28/bloodborne_pc)**: bbport, and **[shadPS4](https://github.com/shadps4-emu/shadPS4)** underneath it all
-- **[Yharnam Together](https://github.com/Amanises-Yharnam-Together/BBSC-Yharnam-Together)**: the code our map is drawn with
-- **[Lantern Engine by Awaken](https://github.com/Awakenchan/LanternEngine)**: ideas several of our speed changes are adapted from
+- **[Yharnam Together](https://github.com/Amanises-Yharnam-Together/BBSC-Yharnam-Together)**, built on bbport: the map. Our map screen is adapted from theirs and drawn with their code
+- **[Lantern Engine by Awaken](https://github.com/Awakenchan/LanternEngine)**: several of our speed changes are adapted from it
+- **[Yharnam Traced by Patricklumowa](https://github.com/Patricklumowa/Yharnam-Traced)**, the path tracing fork of Lantern Engine: inspiration for making path tracing faster
 
 The rest of this section comes from the original project.
 
