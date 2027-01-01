@@ -52,8 +52,8 @@ Compared with [Bloodborne Path Tracing v1.0.0](https://github.com/BigYig/bloodbo
 | Result | Original v1.0.0 | bbstrvk | Difference |
 |---|---|---|---|
 | Average FPS | 24 | 33 (the limit) | **+37%** |
-| Slowest 1% of frames | 2.6 FPS | 30 FPS | **about 12x higher** |
-| Freezes over 100 ms | 134 | 0 to 1 | **over 99% fewer** |
+| Slowest 1% of frames | 2.6 FPS | 30 FPS | **+1,056%** |
+| Freezes over 100 ms | 134 | 0.5 | **-99%** |
 | Longest frame | 1452 ms | 55 ms | **-96%** |
 | Video memory used by the game | 7.1 GiB | 5.2 GiB | **-27%** |
 
